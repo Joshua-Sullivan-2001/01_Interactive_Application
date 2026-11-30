@@ -1,78 +1,139 @@
 # simulation.py: runs multiple rounds of the game and manages the overall flow
 
-import random # Import the random module to generate random numbers for the simulation
-import time # Import the time module to introduce delays in the simulation for better visualization
+# This module script is responsible for running multiple rounds of the guessing game simulation, managing the overall flow of the simulation and measuring the performance of different sorting algorithms on leaderboard data.
 
-from engine.game import Game # Import the Game class from the game module in the engine package to create and manage game instances
-from engine.leaderboard import getTurns # Import the getTurns function from the leaderboard module in the engine package to retrieve the number of turns taken by players
-from engine.sorting import insertionSorter, mergeSorter # Import the insertionSort and mergeSort functions from the sorting module in the engine package to sort the leaderboard data
+# Import the random [1] and time [2] modules to assist with generating random numbers for the simulation and measuring how long the sorting algorithms take. The random module is used to generate random numbers for the guessing game while the time module is used to measure the time taken by different sorting algorithms to sort leaderboard data.
 
-sortSizes = [10, 100, 500, 1000, 2000, 4000, 6000, 8000, 10000] # Define a list of sizes for the leaderboard data to be sorted during the simulation. These sizes represent the number of entries in the leaderboard that will be sorted using different sorting algorithms
-repeats = 5 # Define the number of times each sorting algorithm will be run for each size in sortSizes to get an average performance measurement
+import random # [1]
+import time # [2]
 
+# Import self-defined modules for the simulation. It imports the Game [1] class, the getTurns [2] function and the insertionSorter and mergeSorter [3] classes from the engine folder to create and manage game instances, get the number of turns from each record and sort the leaderboard data.
 
-def runSimulation(botClass, games, seed): # A function that runs a simulation of the guessing game using the specified bot class for a given number of games and a random seed
+from engine.game import Game # [1]
+from engine.leaderboard import getTurns # [2]
+from engine.sorting import insertionSorter, mergeSorter # [3]
+
+# Global variables for the simulation. These variables define the sizes of the leaderboard data to be sorted and the number of times each sorting algorithm will be run for each size to get an average performance measurement.
+
+sortSizes = [10, 100, 500, 1000, 2000, 4000, 6000, 8000, 10000] # [1]
+repeats = 5 # [2]
+
+# This function sets the random seed for the simulation, creates an empty list to store the results of each game [1], loops through the specified number of games to be played in the simulation [2], creates a new instance of the Game class and the specified bot class for each game [3], appends the number of guesses taken by the bot to the results list if the bot successfully guessed the number [4] and finally returns the list of results containing the number of guesses taken by the bot for each game played in the simulation [5].
+
+def runSimulation(botClass, games, seed):
     
     """Runs a simulation of the guessing game using the specified bot class for a given number of games and a random seed."""
     
-    random.seed(seed) # Set the random seed to ensure reproducibility of the simulation results. This allows for consistent behavior across different runs of the simulation
-    results = [] # Initialize an empty list to store the results of each game played by the bot. Each entry in this list will represent the number of guesses taken by the bot to correctly guess the number in a single game
+    # [1] Set the random seed to ensure reproducibility of the simulation results. Then initialize an empty list to store the results of each game played by the bot. Each entry in this list will represent the number of guesses taken by the bot to correctly guess the number in a single game.
     
-    for _ in range(games): # Loop through the specified number of games to be played in the simulation. For each iteration a new game instance will be created and the bot will attempt to guess the number
+    random.seed(seed)
+    results = []
+    
+    # [2] Loop through the specified number of games to be played in the simulation. For each iteration a new game instance will be created and the bot will attempt to guess the number.
+    
+    for _ in range(games):
         
-        currentGame = Game() # Create a new instance of the Game class for the current game
-        bot = botClass() # Create an instance of the specified bot class that will be used to play the current game
-        guesses = bot.play(currentGame) # Call the play method of the bot instance passing in the current game instance. The bot will attempt to guess the number and the number of guesses taken will be returned and stored in the variable guesses
+        # [3] Create a new instance of the Game class for the current game and an instance of the specified bot class that will be used to play the current game. The bot will then attempt to guess the number and the number of guesses taken will be returned and stored in the variable guesses.
         
-        if guesses is not None: # Check if the bot successfully guessed the number (i.e. guesses is not None). If the bot failed to guess the number it will return None and it will not record that game in the results
-            results.append(guesses) # Append the number of guesses taken by the bot to the results list
-            
-    return results # Return the list of results containing the number of guesses taken by the bot for each game played in the simulation
+        currentGame = Game()
+        bot = botClass()
+        guesses = bot.play(currentGame)
+        
+        # [4] If the bot successfully guessed the number (i.e. guesses is not None) append the number of guesses taken by the bot to the results list. If the bot failed to guess the number it will return None and it will not record that game in the results.
+        
+        if guesses is not None:
+            results.append(guesses)
+    
+    # [5] Then return the list of results containing the number of guesses taken by the bot for each game played in the simulation. This list will be used later to summarize the performance of the bot across all games played.
+    
+    return results
 
-def summarizeResults(results): # A function that summarizes the results of the simulation by calculating the fewest guesses, most guesses, total guesses and average guesses taken by the bot across all games played.
+# This function checks if the results list is empty indicating that no games were played or the bot failed to guess the number in all games [1], initializes the fewestGuesses, mostGuesses and totalGuesses variables to track the minimum, maximum and total number of guesses taken by the bot across all games played [2], loops through the results list to update the fewestGuesses, mostGuesses and totalGuesses variables based on the number of guesses taken by the bot in each game [3] and finally returns a tuple containing the fewest guesses, most guesses and average guesses taken by the bot across all games played [4].
+
+def summarizeResults(results):
     
     """Summarizes the results of the simulation by calculating the fewest guesses, most guesses, total guesses and average guesses taken by the bot across all games played."""
     
-    if len(results) == 0: # Check if the results list is empty indicating that no games were played or the bot failed to guess the number in all games.
-        return 0, 0, 0 # Return a tuple of zeros to indicate that there were no valid results to summarize.
+    # [1] Check if the results list is empty indicating that no games were played or the bot failed to guess the number in all games. If the results list is empty return a tuple of zeros to indicate that there were no valid results to summarize.
     
-    fewestGuesses = results[0] # Initialize the fewestGuesses variable to the first result in the results list. This will be used to track the minimum number of guesses taken by the bot across all games played
-    mostGuesses = results[0] # Initialize the mostGuesses variable to the first result in the results list. This will be used to track the maximum number of guesses taken by the bot across all games played
-    totalGuesses = 0 # Initialize the totalGuesses variable to zero. This will be used to accumulate the total number of guesses taken by the bot across all games played
+    if len(results) == 0:
+        return 0, 0, 0
     
-    for result in results: # Loop through each result in the results list to update the fewestGuesses, mostGuesses and totalGuesses variables based on the number of guesses taken by the bot in each game
-        if result < fewestGuesses: # Check if the current result is less than the current fewestGuesses
-            fewestGuesses = result # Update the fewestGuesses variable to the current result if it is less than the current fewestGuesses
-        if result > mostGuesses: # Check if the current result is greater than the current mostGuesses
-            mostGuesses = result # Update the mostGuesses variable to the current result if it is greater than the current mostGuesses
-        totalGuesses += result # Add the current result to the totalGuesses variable to accumulate the total number of guesses taken by the bot across all games played
+    # [2] Initialize the fewestGuesses, mostGuesses and totalGuesses variables to track the minimum, maximum and total number of guesses taken by the bot across all games played. The fewestGuesses and mostGuesses variables are initialized to the first result in the results list while the totalGuesses variable is initialized to zero.
     
-    return fewestGuesses, mostGuesses, totalGuesses / len(results) # Return a tuple containing the fewest guesses, most guesses and average guesses taken by the bot across all games played. The average is calculated by dividing the totalGuesses by the number of valid results in the results list
+    fewestGuesses = results[0]
+    mostGuesses = results[0]
+    totalGuesses = 0 
+    
+    # [3] Loop through the results list to update the fewestGuesses, mostGuesses and totalGuesses variables based on the number of guesses taken by the bot in each game.
+    
+    for result in results:
+        if result < fewestGuesses:
+            fewestGuesses = result
+        if result > mostGuesses:
+            mostGuesses = result
+        totalGuesses += result
+    
+    # [4] Finally return a tuple containing the fewest guesses, most guesses and average guesses taken by the bot across all games played. The average is calculated by dividing the totalGuesses by the number of valid results in the results list.
+    
+    return fewestGuesses, mostGuesses, totalGuesses / len(results)
 
-def timeSort(): # A function that measures the time taken by different sorting algorithms to sort leaderboard data of varying sizes. It runs multiple rounds of sorting for each size and calculates the average time taken by each algorithm
+# This function measures the time taken by different sorting algorithms to sort leaderboard data of varying sizes. It runs multiple rounds of sorting for each size and calculates the average time taken by each algorithm. It first creates a new instance of the random.Random class with a fixed seed [1]. Then it loops through each size in the sortSizes list to generate random leaderboard data entries for that size [2]. Then it creates a new list called data to store the leaderboard data for the current size [3]. It then loops through the range of the current size to generate random leaderboard data entries for that size [4]. 
+# 
+# For each size it creates a new list called row to store the results for that size [5]. It then loops through each sorting algorithm (insertionSorter and mergeSorter) to measure the time taken by each algorithm to sort the leaderboard data for that size [6]. For each sorting algorithm it runs multiple rounds of sorting and calculates the average time taken [7-10]. Finally it appends the row list as a tuple to the rows list to store the results for that size [11] and returns the list of rows containing the results of the sorting time measurements for each size in sortSizes [12].
+
+def timeSort():
     
     """Measures the time taken by different sorting algorithms to sort leaderboard data of varying sizes. It runs multiple rounds of sorting for each size and calculates the average time taken by each algorithm."""
     
-    seedGenerator = random.Random(1) # Create a new instance of the random.Random class with a fixed seed value of 1. This ensures that the random numbers generated for the simulation are consistent across different runs allowing for reproducibility of the results
-    rows = [] # Initialize an empty list to store the results of the sorting time measurements for each size in sortSizes
+    # [1] Create a new instance of the random.Random class with a fixed seed value of 1. This ensures that the random numbers generated for the simulation are consistent across different runs allowing for reproducibility of the results. Then create an empty list to store the results of the sorting time measurements for each size in sortSizes.
     
-    for size in sortSizes: # Loop through each size in the sortSizes list to measure the time taken by different sorting algorithms for that specific size of leaderboard data
-        data = [] # Initialize an empty list to store the leaderboard data for the current size
+    seedGenerator = random.Random(1)
+    rows = []
     
-        for _ in range(size): # Loop through the range of the current size to generate random leaderboard data entries for the current size
-            data.append({"turns": seedGenerator.randint(1, 50)}) # Append a dictionary containing a random number of turns (between 1 and 50) to the data list
+    # [2] Loop through each size in the sortSizes list to measure the time taken by different sorting algorithms for that specific size of leaderboard data. For each size it will generate random leaderboard data entries, run multiple rounds of sorting using different algorithms and calculate the average time taken by each algorithm for that size.
+    
+    for size in sortSizes:
         
-        row: list[float] = [size] # Initialize a new list to store the results for the current size
+        # [3] Create a new list called data to store the leaderboard data for the current size. This list will be populated with random entries representing the number of turns taken by players in the game. Each entry is a dictionary containing a random number of turns (between 1 and 50) taken by players in the game.
         
-        for sorter in (insertionSorter(), mergeSorter()): # Loop through each sorting algorithm (insertionSorter and mergeSorter) to measure the time taken by each algorithm to sort the leaderboard data for the current size
+        data = []
+    
+        # [4] Loop through the range of the current size to generate random leaderboard data entries for the current size. Each entry is a dictionary containing a random number of turns (between 1 and 50) taken by players in the game. This simulates the leaderboard data that will be sorted by different algorithms.
+    
+        for _ in range(size):
+            data.append({"turns": seedGenerator.randint(1, 50)})
+        
+        # [5] Create a new list called row to store the results for the current size of leaderboard data. The first element of the row list is the current size, followed by the average time taken by each sorting algorithm for that size.
+        
+        row: list[float] = [size]
+        
+        # [6] Loop through each sorting algorithm (insertionSorter and mergeSorter) to measure the time taken by each algorithm to sort the leaderboard data for the current size. For each sorting algorithm it will run multiple rounds of sorting and calculate the average time taken.
+        
+        for sorter in (insertionSorter(), mergeSorter()):
             
-            total = 0.0 # Initialize a variable to accumulate the total time taken by the current sorting algorithm across multiple rounds of sorting for the current size
+            # [7] Create a variable to accumulate the total time taken by the current sorting algorithm across multiple rounds of sorting for the current size. This will be used to calculate the average time taken by the algorithm after running it multiple times.
             
-            for _ in range(repeats): # Loop through the specified number of repeats to run the sorting algorithm multiple times for the current size and calculate the average time taken
-                start = time.perf_counter() # Record the start time before running the sorting algorithm to measure the time taken for sorting
-                sorter.orderItems(data, getTurns) # Call the orderItems method of the current sorting algorithm passing in the leaderboard data and the getTurns function to sort the data based on the number of turns taken by players
-                total += time.perf_counter() - start # Calculate the time taken for sorting by subtracting the start time from the current time after sorting and accumulate it in the total variable
+            total = 0.0
+            
+            # [8] loop through the specified number of repeats to run the sorting algorithm multiple times for the current size and calculate the average time taken
+            
+            for _ in range(repeats):
                 
-            row.append(total / repeats) # Calculate the average time taken by the current sorting algorithm for the current size by dividing the total time by the number of repeats and append it to the row list
-        rows.append(tuple(row)) # Append the row list as a tuple to the rows list to store the results for the current size of leaderboard data. Each row will contain the size and the average time taken by each sorting algorithm for that size
-    return rows # Return the list of rows containing the results of the sorting time measurements for each size in sortSizes. Each row will contain the size and the average time taken by each sorting algorithm for that size
+                # [9] Record the start time before running the sorting algorithm to measure the time taken for sorting then call the orderItems method of the current sorting algorithm passing in the leaderboard data and the getTurns function to sort the data based on the number of turns taken by players. After sorting calculate the time taken for sorting by subtracting the start time from the current time after sorting and accumulate it in the total variable.
+                
+                start = time.perf_counter()
+                sorter.orderItems(data, getTurns) 
+                total += time.perf_counter() - start
+                
+            # [10] Append the average time taken by the current sorting algorithm for the current size to the row list. The average is calculated by dividing the total time taken by the number of repeats.
+            
+            row.append(total / repeats)
+        
+        # [11] Append the row list as a tuple to the rows list to store the results for the current size of leaderboard data. Each row will contain the size and the average time taken by each sorting algorithm for that size.
+        
+        rows.append(tuple(row)) 
+    
+    # [12] Return the list of rows containing the results of the sorting time measurements for each size in sortSizes. Each row will contain the size and the average time taken by each sorting algorithm for that size.
+    
+    return rows

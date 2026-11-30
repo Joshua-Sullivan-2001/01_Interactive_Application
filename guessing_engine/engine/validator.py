@@ -1,70 +1,110 @@
 # validator.py: checks that typed text is a whole number from 1 to 100
 
-# Constants for validation
-minValue = 1 # Define the minimum value for the valid range of whole numbers
-maxValue = 100 # Define the maximum value for the valid range of whole numbers
-maxInputLength = 10 # Define the maximum length of the input string
+# This module script is responsible for validating user input in the guessing game. It ensures that the input is a whole number between 1 and 100 inclusive. The module defines a class to hold the result of the validation process, including whether the input is valid, the value of the input and any error message. It also provides a function to validate the user's guess input.
 
-# Error messages for invalid input
-notATextMessage = "Input is not a text string." # Error message for non-string input
-emptyMessage = "Input is empty." # Error message for empty input
-messageTooLong = f"Input is too long. Maximum length is {maxInputLength} characters." # Error message for input that exceeds the maximum length
-noNegativeNumbersMessage = "Input cannot be negative." # Error message for negative input
-noDecimalNumbersMessage = "Input cannot be a decimal number." # Error message for decimal input
-notANumberMessage = "Input is not a number." # Error message for non-numeric input
-outOfRangeMessage = f"Input is out of range. Please enter a whole number between {minValue} and {maxValue}." # Error message for input that is out of the valid range
+# Global variables for validation parameters. minValue [1] and maxValue [2] define the valid range of whole numbers, while maxInputLength [3] defines the maximum length of the input string. These variables are used throughout the validation process to ensure that user input meets the specified criteria.
 
-class validationResult: # The class to hold the result of the validation process including whether the input is valid, the value of the input and any error message
+minValue = 1 # [1]
+maxValue = 100 # [2]
+maxInputLength = 10 # [3]
+
+# Error messages for invalid input. notATextMessage [1] is used when the input is not a string, emptyMessage [2] is used for empty input, messageTooLong [3] is used when the input exceeds the maximum length, noNegativeNumbersMessage [4] is used for negative input, noDecimalNumbersMessage [5] is used for decimal input, notANumberMessage [6] is used for non-numeric input and outOfRangeMessage [7] is used when the input is outside the valid range.
+
+notATextMessage = "Input is not a text string." # [1]
+emptyMessage = "Input is empty." # [2]
+messageTooLong = f"Input is too long. Maximum length is {maxInputLength} characters." # [3]
+noNegativeNumbersMessage = "Input cannot be negative." # [4]
+noDecimalNumbersMessage = "Input cannot be a decimal number." # [5]
+notANumberMessage = "Input is not a number." # [6]
+outOfRangeMessage = f"Input is out of range. Please enter a whole number between {minValue} and {maxValue}." # [7] 
+
+# The validationResult class is used to hold the result of the validation process. It contains three attributes: ok, value and message. The ok attribute is a boolean indicating whether the input is valid, the value attribute holds the value of the input if it is valid and the message attribute contains an error message if the input is invalid.
+
+class validationResult:
     
     """ A class to hold the result of the validation process including whether the input is valid, the value of the input and any error message. """
 
-
-    def __init__(self, ok, value, message): # The initial startup function for the validationResult class that takes in three parameters: ok, value and message
+    # The function creates a validationResult object with the specified parameters. The ok parameter is a boolean indicating whether the input is valid, the value parameter holds the value of the input if it is valid and the message parameter contains an error message if the input is invalid [1].
+    
+    def __init__(self, ok, value, message):
         
         """ A function to create a validationResult object with the specified parameters."""
 
-        self.ok = ok # A boolean indicating whether the input is valid
-        self.value = value # The value of the input if valid
-        self.message = message # An error message if the input is invalid
+        # [1] Initialize the validationResult object with the specified parameters. The ok parameter is a boolean indicating whether the input is valid, the value parameter holds the value of the input if it is valid and the message parameter contains an error message if the input is invalid.
+        
+        self.ok = ok 
+        self.value = value 
+        self.message = message
 
-def outputError(message): # A function to create a validationResult object for an invalid input with the specified error message
+# This function creates a validationResult object for an invalid input with the specified error message. It sets the ok attribute to False, the value attribute to None and the message attribute to the provided error message. This function is used to standardize the creation of validationResult objects for invalid inputs.
+
+def outputError(message):
     
     """ A function to create a validationResult object for an invalid input with the specified error message. """
 
-    return validationResult(False, None, message) # Return a validationResult object indicating invalid input
+    # [1] Return a validationResult object indicating invalid input with the specified error message. The ok attribute is set to False, the value attribute is set to None and the message attribute contains the provided error message.
+    
+    return validationResult(False, None, message)
 
-def validateGuess(inputText): # A function to validate the user's guess input ensuring it is a whole number between 1 and 100
+# This function validates the user's guess input ensuring it is a whole number between 1 and 100. It first checks if the input is a string [1] then cleans the input by removing leading and trailing whitespace [2]. It checks if the cleaned input is empty [3], exceeds the maximum allowed length [4], contains a decimal point [5], contains only digits (after removing any leading minus signs) [6] or contains a decimal point [7]. It also checks if the cleaned input is a valid whole number by attempting to convert it to an integer [8]. If it fails it returns an error message [9]. It then checks if the converted integer value is negative [10] or outside the valid range defined by minValue and maxValue [11]. If all checks pass it returns a validationResult object indicating that the input is valid [12].
+
+def validateGuess(inputText):
     
     """A function to validate the user's guess input ensuring it is a whole number between 1 and 100."""
 
-    if type(inputText) is not str: # Check if the input is not a string
-        return outputError(notATextMessage) # Return an error message for non-string input
+    # [1] Check if the input is not a string. If the input is not a string return an error message indicating that the input is not valid text.
 
-    cleanedInput = inputText.strip() # Remove leading and trailing whitespace from the input
+    if type(inputText) is not str:
+        return outputError(notATextMessage)
 
-    if len(cleanedInput) == 0: # Check if the input is empty
-        return outputError(emptyMessage) # Return an error message for empty input
+    # [2] Clean the input by removing leading and trailing whitespace. This step ensures that any extra spaces around the input do not affect the validation process. The cleaned input is then used for further validation checks.
 
-    if len(cleanedInput) > maxInputLength: # Check if the input is too long
-        return outputError(messageTooLong) # Return an error message for input that exceeds the maximum length
+    cleanedInput = inputText.strip()
 
-    if "." in cleanedInput: # Check if the text contains a decimal point
-        return outputError(noDecimalNumbersMessage) # Return an error message for decimal input
+    # [3] Check if the cleaned input is empty. If the input is empty after removing whitespace return an error message indicating that the input cannot be empty.
 
-    digitsOnly = cleanedInput.lstrip("-") # Remove any minus signs from the front of the string to check for digits only
+    if len(cleanedInput) == 0:
+        return outputError(emptyMessage)
+
+    # [4] Check if the cleaned input exceeds the maximum allowed length. If the input is too long return an error message indicating that the input exceeds the maximum length.
+
+    if len(cleanedInput) > maxInputLength:
+        return outputError(messageTooLong)
+
+    # [5] Check if the cleaned input contains a decimal point. If it does return an error message indicating that decimal numbers are not allowed.
+
+    if "." in cleanedInput:
+        return outputError(noDecimalNumbersMessage)
+
+    # [6] Check if the cleaned input contains only digits (after removing any leading minus signs). This step ensures that the input is a valid whole number. If the input contains any non-digit characters return an error message indicating that the input is not a valid number.
+
+    digitsOnly = cleanedInput.lstrip("-")
     
-    if digitsOnly.isdigit() == False or digitsOnly.isascii() == False: # Check for letters and symbols (isascii blocks odd digits)
-        return outputError(notANumberMessage) # Return an error message for non-numeric input
+    # [7] Check if the cleaned input contains only digits and is ASCII. If the input contains any letters or symbols return an error message indicating that the input is not a valid number.
+    
+    if digitsOnly.isdigit() == False or digitsOnly.isascii() == False: 
+        return outputError(notANumberMessage) 
 
-    try: # Try block to convert the cleaned input to an integer
-        value = int(cleanedInput) # Attempt to convert the input to an integer
-    except ValueError: # If the conversion fails it's not a valid number
-        return outputError(notANumberMessage) # Return an error message for non-numeric input
+    # [8] Check if the cleaned input is a valid whole number by attempting to convert it to an integer. If the conversion fails return an error message indicating that the input is not a valid number.
 
-    if value < 0: # Check if the input is negative
-        return outputError(noNegativeNumbersMessage) # Return an error message for negative input
+    try: 
+        value = int(cleanedInput)
+    
+    # [9] If the conversion fails catch the ValueError exception and return an error message indicating that the input is not a valid number.
+    
+    except ValueError:
+        return outputError(notANumberMessage)
 
-    if value < minValue or value > maxValue: # Check if the input is out of range
-        return outputError(outOfRangeMessage) # Return an error message for input that is out of the valid range
+    # [10] If the converted integer value is negative return an error message indicating that negative numbers are not allowed. This check ensures that the input is a non-negative whole number.
 
-    return validationResult(True, value, None) # Return a validationResult object indicating valid input
+    if value < 0:
+        return outputError(noNegativeNumbersMessage)
+
+    # [11] If the converted integer value is outside the valid range defined by minValue and maxValue return an error message indicating that the input is out of range. This check ensures that the input falls within the specified bounds for valid guesses.
+
+    if value < minValue or value > maxValue:
+        return outputError(outOfRangeMessage)
+
+    # [12] Return a validationResult object indicating that the input is valid. The ok attribute is set to True, the value attribute holds the valid integer value and the message attribute is set to None since there are no errors.
+
+    return validationResult(True, value, None)

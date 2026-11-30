@@ -1,127 +1,239 @@
 # test_bot.py: tests the bot's guessing logic and strategy
 
-from engine.bot import binaryBot, randomBot, loopStop # Import the binaryBot and randomBot classes as well as the loopStop constant from the engine.bot module
-from engine.game import Game, tooLow, tooHigh # Import the Game class and the tooLow and tooHigh constants from the engine.game module
-from engine.simulation import runSimulation, summarizeResults # Import the runSimulation and summarizeResults functions from the engine.simulation module
-from engine.validator import minValue, maxValue # Import the minValue and maxValue constants from the engine.validator module
+# This test module is designed to test the guessing logic and strategy of the binaryBot and randomBot classes as well as to compare their performance over many games. It includes tests for the pickGuess method, the play method and the summarizeResults function.
 
-class recordingGame(Game): # A function that creates a subclass of Game to record the guesses made by the bot
+# Import the necessary classes and functions from the engine module to test the bot's guessing logic and strategy. Import the binaryBot and randomBot classes and the loopStop constant [1], the Game class and the tooLow and tooHigh constants [2], the runSimulation and summarizeResults functions [3] and the minValue and maxValue constants [4].
+
+from engine.bot import binaryBot, randomBot, loopStop # [1]
+from engine.game import Game, tooLow, tooHigh # [2]
+from engine.simulation import runSimulation, summarizeResults # [3]
+from engine.validator import minValue, maxValue # [4]
+
+# The recordingGame class is a subclass of the Game class that records the guesses made by the bot during the game. It overrides the validateUserGuess method to append each guess to a list of guesses before calling the parent class's method to judge it.
+
+class recordingGame(Game):
     
     """A subclass of Game that records the guesses made by the bot."""
     
-    def __init__(self, secretNumber = None): # Initialize the recordingGame with a secret number and an empty list of guesses
+    # This function initializes the recordingGame with a secret number and an empty list of guesses. It calls the parent class's constructor to initialize the secret number and other attributes and initializes an empty list to store the guesses made by the bot during the game [1].
+    
+    def __init__(self, secretNumber = None):
         
         """Initializes the recordingGame with a secret number and an empty list of guesses."""
         
-        super().__init__(secretNumber) # Call the class Game constructor to initialize the secret number and other attributes
-        self.guessList = [] # Initialize an empty list to store the guesses made by the bot
+        # [1] Call the class Game constructor to initialize the secret number and other attributes. Initialize an empty list to store the guesses made by the bot during the game.
+        
+        super().__init__(secretNumber) 
+        self.guessList = []
 
-    def validateUserGuess(self, userGuess): # Override the validateUserGuess method to record the guess and then call the parent class's method to judge it
+    # This function overrides the validateUserGuess method to record the guess made by the bot before calling the parent class's method to judge it. It appends the user's guess to the guessList and then calls the parent class's validateUserGuess method to determine if the guess is too low, too high or correct [1].
+
+    def validateUserGuess(self, userGuess):
         
         """Records the guess and then calls the parent class's method to judge it."""
         
-        self.guessList.append(userGuess) # Append the user's guess to the guessList to keep track of all guesses made during the game
-        return super().validateUserGuess(userGuess) # Call the parent class's validateUserGuess method to determine if the guess is too low, too high or correct
+        # [1] Append the user's guess to the guessList to keep track of all guesses made during the game. Call the parent class's validateUserGuess method to determine if the guess is too low, too high or correct.
+        
+        self.guessList.append(userGuess)
+        return super().validateUserGuess(userGuess)
 
-class neverCorrectGame(Game): # A subclass of Game that always returns too low for any guess simulating a game where the bot can never finish
-    
+# The neverCorrectGame class is a subclass of the Game class that always returns too low for any guess made by the bot. It overrides the validateUserGuess method to always return tooLow simulating a game where the bot can never finish regardless of the guess made. It also increments the turns counter to keep track of how many guesses have been made even though the bot will never guess correctly.
+
+class neverCorrectGame(Game):
+
     """A subclass of Game that always returns too low for any guess simulating a game where the bot can never finish."""
-    
-    def validateUserGuess(self, userGuess): # Override the validateUserGuess method to always return too low simulating a game where the bot can never finish
-        
+
+    # This function overrides the validateUserGuess method so every guess is judged as too low. It adds one to the turns counter so the guesses are still counted [1] and then always returns tooLow so the bot can never finish [2].
+
+    def validateUserGuess(self, userGuess):
+
         """Always returns too low simulating a game where the bot can never finish."""
-        
-        self.turns += 1 # Increment the turns counter to keep track of how many guesses have been made even though the bot will never guess correctly.
-        return tooLow # Always return tooLow to simulate a game where the bot can never finish regardless of the guess made
 
-class TestBinaryBot: # Tests for the binaryBot class
-    
+        # [1] Increment the turns counter to keep track of how many guesses have been made even though the bot will never guess correctly.
+
+        self.turns += 1
+
+        # [2] Always return tooLow no matter what the guess was so the bot can never find the number.
+
+        return tooLow
+
+# The TestBinaryBot class holds the tests for the binaryBot class. It checks that the bot picks the middle of the range, finds every number in 7 guesses or fewer, counts its guesses the same way as the game, keeps its guesses inside the range and stops at the loop limit.
+
+class TestBinaryBot:
+
     """Tests for the binaryBot class."""
-    
-    def testPickGuessIsTheMiddle(self): # Test that the pickGuess method returns the middle of the range
-        
+
+    # This test checks that pickGuess returns the middle of the range. It checks the middle of 1 to 100 is 50 and the middle of 1 to 49 is 25 [1] and that when only one number is left the guess is that number [2].
+
+    def testPickGuessIsTheMiddle(self):
+
         """Test that the pickGuess method returns the middle of the range."""
-        
-        assert binaryBot().pickGuess(1, 100) == 50, "The middle of 1 to 100 is 50." # Assert that the pickGuess method returns 50 when given the range 1 to 100 which is the middle of that range
-        assert binaryBot().pickGuess(1, 49) == 25, "The middle of 1 to 49 is 25." # Assert that the pickGuess method returns 25 when given the range 1 to 49 which is the middle of that range
-        assert binaryBot().pickGuess(7, 7) == 7, "With one number left the guess is that number." # Assert that the pickGuess method returns 7 when given the range 7 to 7 which is the only number left in that range.
 
-    def testFindsEveryNumberInSevenGuessesOrFewer(self): # Test that the binaryBot can find any number from 1 to 100 in at most 7 guesses
-        
+        # [1] Check that pickGuess returns 50 for the range 1 to 100 and 25 for the range 1 to 49 because those are the middle numbers.
+
+        assert binaryBot().pickGuess(1, 100) == 50, "The middle of 1 to 100 is 50."
+        assert binaryBot().pickGuess(1, 49) == 25, "The middle of 1 to 49 is 25."
+
+        # [2] Check that pickGuess returns 7 for the range 7 to 7 because it is the only number left.
+
+        assert binaryBot().pickGuess(7, 7) == 7, "With one number left the guess is that number."
+
+    # This test checks that the binaryBot can find every number from 1 to 100 in 7 guesses or fewer. It loops through every number in the range [1], plays a game with each one as the secret number [2] and checks the bot found the number in 7 guesses or fewer [3].
+
+    def testFindsEveryNumberInSevenGuessesOrFewer(self):
+
         """Test that the binaryBot can find any number from 1 to 100 in at most 7 guesses."""
-        
-        for secret in range(minValue, maxValue + 1): # Loop through every number from minValue to maxValue (inclusive) to test that the binaryBot can find each number in at most 7 guesses
-            guesses = binaryBot().play(Game(secretNumber = secret)) # Play a game with the binaryBot using the current secret number and store the number of guesses it took to find the secret number
-            assert guesses is not None, f"The bot should find {secret}." # Assert that the number of guesses is not None meaning the bot found the secret number and if it is None raise an assertion error with a message indicating that the bot should have found the secret number
-            assert guesses <= 7, f"The bot took {guesses} guesses for {secret}." # Assert that the number of guesses is not None (meaning the bot found the secret number) and that it took 7 or fewer guesses to find the secret number as expected for a binary search strategy
 
-    def testGuessCountMatchesTheGameTurns(self): # Test that the number of guesses returned by the binaryBot matches the number of turns counted by the Game
-        
+        # [1] Loop through every number from minValue to maxValue. One is added to maxValue because range stops one before the end number.
+
+        for secret in range(minValue, maxValue + 1):
+
+            # [2] Play a game with the binaryBot using the current number as the secret number and store how many guesses it took.
+
+            guesses = binaryBot().play(Game(secretNumber = secret))
+
+            # [3] Check the bot found the number so guesses is not None and that it took 7 guesses or fewer. 7 is the most a binary search should ever need for 100 numbers because halving 100 seven times gets down to one number.
+
+            assert guesses is not None, f"The bot should find {secret}."
+            assert guesses <= 7, f"The bot took {guesses} guesses for {secret}."
+
+    # This test checks that the number of guesses the binaryBot returns matches the number of turns the game counted. It creates a game [1], lets the bot play it [2] and checks the two counts match and the game is finished [3].
+
+    def testGuessCountMatchesTheGameTurns(self):
+
         """Test that the number of guesses returned by the binaryBot matches the number of turns counted by the Game."""
-        
-        currentGame = Game(secretNumber = 37) # Create a new instance of the Game class with a secret number of 37 to test that the number of guesses returned by the binaryBot matches the number of turns counted by the Game
-        guesses = binaryBot().play(currentGame) # Play the game with the binaryBot and store the number of guesses it took to find the secret number in the variable guesses
-        assert guesses == currentGame.turns, "The bot and the game should count the same turns." # Assert that the number of guesses returned by the binaryBot matches the number of turns counted by the Game and if they do not match raise an assertion error with a message indicating that the bot and the game should count the same turns
-        assert currentGame.finished == True, "The game should be finished." # Assert that the game is finished after the binaryBot has found the secret number and if it is not finished raise an assertion error with a message indicating that the game should be finished
 
-    def testGuessesStayInsideTheRange(self): # Test that every guess made by the binaryBot is within the valid range of 1 to 100
-        
+        # [1] Create a game with a secret number of 37.
+
+        currentGame = Game(secretNumber = 37)
+
+        # [2] Play the game with the binaryBot and store how many guesses it took.
+
+        guesses = binaryBot().play(currentGame)
+
+        # [3] Check the number of guesses from the bot is the same as the number of turns counted by the game and that the game is finished.
+
+        assert guesses == currentGame.turns, "The bot and the game should count the same turns."
+        assert currentGame.finished == True, "The game should be finished."
+
+    # This test checks that every guess the binaryBot makes is inside the range of 1 to 100. It loops through a few secret numbers [1], plays a recordingGame with each one so every guess is saved [2] and checks each saved guess is inside the range [3].
+
+    def testGuessesStayInsideTheRange(self):
+
         """Test that every guess made by the binaryBot is within the valid range of 1 to 100."""
-        
-        for secret in (1, 50, 100): # Loop through a few secret numbers (1, 50 and 100) to test that every guess made by the binaryBot is within the valid range of 1 to 100
-            currentGame = recordingGame(secret) # Create a new instance of the recordingGame class with the current secret number to record the guesses made by the binaryBot during the game
-            binaryBot().play(currentGame) # Play the game with the binaryBot using the current secret number and record the guesses made by the bot in the currentGame instance
-            for guess in currentGame.guessList: # Loop through each guess made by the binaryBot during the game and assert that it is within the valid range of 1 to 100 raising an assertion error with a message indicating that the guess is outside the range if it is not within the valid range
-                assert minValue <= guess <= maxValue, f"{guess} is outside the range." # Assert that each guess made by the binaryBot is within the valid range of 1 to 100 and if it is not within the valid range raise an assertion error with a message indicating that the guess is outside the range
 
-    def testStopsAtTheLoopLimit(self): # Test that the binaryBot stops after loopStop guesses if it never finds the correct number
-        
+        # [1] Loop through the secret numbers 1, 50 and 100. These cover the lowest number, the middle and the highest number.
+
+        for secret in (1, 50, 100):
+
+            # [2] Create a recordingGame with the current secret number and let the binaryBot play it so every guess is saved in the guessList.
+
+            currentGame = recordingGame(secret)
+            binaryBot().play(currentGame)
+
+            # [3] Loop through each saved guess and check it is from minValue to maxValue.
+
+            for guess in currentGame.guessList:
+                assert minValue <= guess <= maxValue, f"{guess} is outside the range."
+
+    # This test checks that the binaryBot gives up after loopStop guesses if it can never find the number. It creates a neverCorrectGame where every guess is too low [1] and checks the bot returns None [2] and stopped at exactly loopStop turns [3].
+
+    def testStopsAtTheLoopLimit(self):
+
         """Test that the binaryBot stops after loopStop guesses if it never finds the correct number."""
-        
-        currentGame = neverCorrectGame(secretNumber = 50) # Create a new instance of the neverCorrectGame class with a secret number of 50 to test that the binaryBot stops after loopStop guesses if it never finds the correct number
-        assert binaryBot().play(currentGame) is None, "The bot should give up and return None." # Assert that the binaryBot returns None after loopStop guesses if it never finds the correct number and if it does not return None raise an assertion error with a message indicating that the bot should give up and return None
-        assert currentGame.turns == loopStop, "The bot should stop at the loop limit." # Assert that the number of turns counted by the neverCorrectGame instance is equal to loopStop,indicating that the binaryBot stopped after loopStop guesses and if it does not equal loopStop raise an assertion error with a message indicating that the bot should stop at the loop limit
 
-class TestRandomBot: # Test the randomBot class
-    
+        # [1] Create a neverCorrectGame with a secret number of 50. Every guess will be judged as too low so the bot can never win.
+
+        currentGame = neverCorrectGame(secretNumber = 50)
+
+        # [2] Let the binaryBot play the game and check it returns None to show it gave up.
+
+        assert binaryBot().play(currentGame) is None, "The bot should give up and return None."
+
+        # [3] Check the game counted exactly loopStop turns which shows the bot stopped at the loop limit.
+
+        assert currentGame.turns == loopStop, "The bot should stop at the loop limit."
+
+# The TestRandomBot class holds the tests for the randomBot class. It checks that every random guess stays inside the range it is given and that the bot either finds the number or gives up cleanly.
+
+class TestRandomBot:
+
     """Tests for the randomBot class."""
-    
-    def testPickGuessIsInsideTheRange(self): # Test that every random guess made by the randomBot is within the valid range provided to it
-        
+
+    # This test checks that every random guess is inside the range given to the randomBot. It creates a randomBot [1] and loops 500 times [2] picking a random guess between 20 and 30 and checking it is inside that range [3].
+
+    def testPickGuessIsInsideTheRange(self):
+
         """Test that every random guess made by the randomBot is within the valid range provided to it."""
-        
-        bot = randomBot() # Create an instance of the randomBot class to test that every random guess made by the bot is within the valid range provided to it
-        
-        for _ in range(500): # Loop 500 times to test that every random guess made by the randomBot is within the valid range provided to it ensuring that the bot's guessing logic is functioning correctly and consistently
-            guess = bot.pickGuess(20, 30) # Pick a random guess between 20 and 30 using the randomBot's pickGuess method and store it in the variable guess
-            assert 20 <= guess <= 30, f"{guess} is outside 20 to 30." # Assert that the random guess made by the randomBot is within the valid range of 20 to 30 and if it is not within the valid range raise an assertion error with a message indicating that the guess is outside the range
 
-    def testFindsTheNumberOrGivesUpCleanly(self): # Test that the randomBot either finds the secret number or gives up cleanly after loopStop guesses
-        
+        # [1] Create a randomBot to test.
+
+        bot = randomBot()
+
+        # [2] Loop 500 times because the guesses are random and one guess on its own would not prove much.
+
+        for _ in range(500):
+
+            # [3] Pick a random guess between 20 and 30 and check it is from 20 to 30.
+
+            guess = bot.pickGuess(20, 30)
+            assert 20 <= guess <= 30, f"{guess} is outside 20 to 30."
+
+    # This test checks that the randomBot either finds the secret number or gives up cleanly. It loops through a few secret numbers [1], plays a game with each one [2] and checks the result is either None or a number of guesses from 1 to loopStop [3].
+
+    def testFindsTheNumberOrGivesUpCleanly(self):
+
         """Test that the randomBot either finds the secret number or gives up cleanly after loopStop guesses."""
-        
-        for secret in (1, 50, 100): # Loop through a few secret numbers (1, 50 and 100) to test that the randomBot either finds the secret number or gives up cleanly after loopStop guesses
-            guesses = randomBot().play(Game(secretNumber = secret)) # Play a game with the randomBot using the current secret number and store the number of guesses it took to find the secret number or None if it gave up in the variable guesses
-            assert guesses is None or 1 <= guesses <= loopStop, "The result should be None or from 1 to loopStop." # Assert that the number of guesses returned by the randomBot is either None (if it gave up) or between 1 and loopStop (inclusive) indicating that the bot either found the secret number or gave up cleanly after loopStop guesses and if it does not meet this condition raise an assertion error with a message indicating that the result should be None or from 1 to loopStop
 
-class TestBotComparison: # Test that compares the performance of the binaryBot and randomBot over many games
-    
+        # [1] Loop through the secret numbers 1, 50 and 100.
+
+        for secret in (1, 50, 100):
+
+            # [2] Play a game with the randomBot using the current secret number and store how many guesses it took or None if it gave up.
+
+            guesses = randomBot().play(Game(secretNumber = secret))
+
+            # [3] Check the result is None if the bot gave up or a number from 1 to loopStop if it found the number.
+
+            assert guesses is None or 1 <= guesses <= loopStop, "The result should be None or from 1 to loopStop."
+
+# The TestBotComparison class holds the tests that compare the binaryBot with the randomBot over many games and the test for the summarizeResults function.
+
+class TestBotComparison:
+
     """Tests that compares the performance of the binaryBot and randomBot over many games."""
-    
-    def testBinaryBotBeatsRandomBotOnAverage(self): # Test that the binaryBot needs fewer guesses on average than the randomBot over many games
-        
-        """Test that the binaryBot needs fewer guesses on average than the randomBot over many games."""
-        
-        binaryResults = runSimulation(binaryBot, 300, 1) # Run a simulation of 300 games with the binaryBot and store the results in binaryResults
-        randomResults = runSimulation(randomBot, 300, 1) # Run a simulation of 300 games with the randomBot and store the results in randomResults
-        binaryAverage = summarizeResults(binaryResults)[2] # Calculate the average number of guesses for the binaryBot by summarizing the results and extracting the average value
-        randomAverage = summarizeResults(randomResults)[2] # Calculate the average number of guesses for the randomBot by summarizing the results and extracting the average value
-        assert binaryAverage < randomAverage, "Binary search should be better on average." # Assert that the average number of guesses for the binaryBot is less than the average number of guesses for the randomBot indicating that the binary search strategy is more efficient on average and if it is not less raise an assertion error with a message indicating that binary search should be better on average
-        assert summarizeResults(binaryResults)[1] <= 7, "The binary bot should never need more than 7 guesses." # Assert that the maximum number of guesses for the binaryBot is less than or equal to 7 indicating that the binary search strategy should never need more than 7 guesses to find the secret number and if it is not less than or equal to 7 raise an assertion error with a message indicating that the binary bot should never need more than 7 guesses
 
-    def testSummarizeResults(self): # Test that the summarizeResults function correctly summarizes a list of results by returning the minimum, maximum and average values
-        
+    # This test checks that the binaryBot needs fewer guesses on average than the randomBot. It runs 300 games with each bot [1] and works out the average number of guesses for each one [2]. It then checks the binaryBot average is lower and the binaryBot never needed more than 7 guesses [3].
+
+    def testBinaryBotBeatsRandomBotOnAverage(self):
+
+        """Test that the binaryBot needs fewer guesses on average than the randomBot over many games."""
+
+        # [1] Run a simulation of 300 games with the binaryBot and 300 games with the randomBot using a seed of 1 and store the results of each.
+
+        binaryResults = runSimulation(binaryBot, 300, 1)
+        randomResults = runSimulation(randomBot, 300, 1)
+
+        # [2] Use summarizeResults to work out the average number of guesses for each bot. The average is the third value returned so index [2] is used to get it.
+
+        binaryAverage = summarizeResults(binaryResults)[2]
+        randomAverage = summarizeResults(randomResults)[2]
+
+        # [3] Check the binaryBot average is lower than the randomBot average because binary search should be better. Also check the most guesses the binaryBot needed is 7 or fewer using index [1] which is the most guesses value returned by summarizeResults.
+
+        assert binaryAverage < randomAverage, "Binary search should be better on average."
+        assert summarizeResults(binaryResults)[1] <= 7, "The binary bot should never need more than 7 guesses."
+
+    # This test checks that summarizeResults returns the fewest, most and average guesses for a list of results [1] and returns zeros for an empty list [2].
+
+    def testSummarizeResults(self):
+
         """Test that the summarizeResults function correctly summarizes a list of results by returning the minimum, maximum and average values."""
-        
-        assert summarizeResults([4, 2, 6]) == (2, 6, 4.0), "The summary should be 2 and 6 and 4.0." # Assert that the summarizeResults function correctly summarizes the list of results [4, 2, 6] by returning a tuple containing the minimum value (2), maximum value (6) and average value (4.0) and if it does not return this tuple raise an assertion error with a message indicating what the summary should be
-        assert summarizeResults([]) == (0, 0, 0.0), "An empty list should give zeros." # Assert that the summarizeResults function correctly summarizes an empty list by returning a tuple containing zeros for the minimum, maximum and average values (0, 0, 0.0) and if it does not return this tuple raise an assertion error with a message indicating that an empty list should give zeros
+
+        # [1] Check that summarizing the list 4, 2, 6 gives 2 as the fewest, 6 as the most and 4.0 as the average.
+
+        assert summarizeResults([4, 2, 6]) == (2, 6, 4.0), "The summary should be 2 and 6 and 4.0."
+
+        # [2] Check that summarizing an empty list gives zeros for all three values instead of crashing.
+
+        assert summarizeResults([]) == (0, 0, 0.0), "An empty list should give zeros."

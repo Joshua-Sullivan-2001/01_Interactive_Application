@@ -1,57 +1,90 @@
-# leaderboard.py: manages the list of players and their turns taken, providing methods to add new records, retrieve ranked records and load saved entries
+# leaderboard.py: manages the list of players and their turns taken, providing methods to add new records, retrieve ranked records and load saved entries.
 
-def getTurns(record): # A function to return the number of turns taken by a player from a record dictionary
+# This module script is responsible for managing the leaderboard of the number guessing game. It defines functions to create records and retrieve the number of turns taken by a player as well as a Leaderboard class that manages the list of players and their turns taken. The Leaderboard class provides methods to add new records, retrieve ranked records and load saved entries.
+
+# This function returns the number of turns taken by a player from a record dictionary [1]. It is used as a key for sorting records in the leaderboard.
+
+def getTurns(record):
     
     """The key the sorters will use. The fewer turns the better the score"""
     
-    return record["turns"] # Returns the number of turns taken by a player from a record dictionary
+    # [1] Return the number of turns taken by a player from a record dictionary.
+    
+    return record["turns"]
 
-def makeRecord(initials, turns, timestamp, source): # A function to create a new record for the leaderboard with player initials, turns taken, timestamp and source
+# This function creates a new record for the leaderboard with player initials, turns taken, timestamp and source. It returns the new record as a dictionary [1] to ease saving as a JSON file.
+
+def makeRecord(initials, turns, timestamp, source):
     
     """Builds initial base record for leaderboard to use as a dictionary to ease saving as JSON file"""
     
-    return {"initials": initials, "turns": turns, "timestamp": timestamp, "source": source} # Returns a new record for the leaderboard as a dictionary with player initials, turns taken, timestamp and source
+    # [1] Return a new record for the leaderboard as a dictionary with player initials, turns taken, timestamp and source.
+    
+    return {"initials": initials, "turns": turns, "timestamp": timestamp, "source": source}
 
+# The Leaderboard class that manages the list of players and their turns taken, providing methods to add new records, retrieve ranked records and load saved entries.
 
-class Leaderboard: # The Leaderboard class manages the list of players and their turns taken, providing methods to add new records, retrieve ranked records and load saved entries
+class Leaderboard:
     
     """Leaderboard class to manage the list of players and their turns taken"""
 
-    def __init__(self, sorter): # A function to initialize the Leaderboard class with a sorter function and an empty list to hold player records
+    # This function initializes the Leaderboard class with a sorter function and an empty list to hold player records [1]. The sorter function is used to sort the records based on the number of turns taken by each player.
+    
+    def __init__(self, sorter):
         
         """Stores the sorter function and creates an empty list to hold player records"""
         
-        self.entries = [] # Start an empty list to hold player records
-        self.sorter = sorter # Stores the sorter function for sorting records
+        # [1] Initialize the Leaderboard class with a sorter function and an empty list to hold player records.
+        
+        self.entries = []
+        self.sorter = sorter
 
-    def addResult(self, record): # A function to add a new record to the end of the leaderboard list and return true if the record was added successfully or false if the record was not added
+    # This function checks if a new record is valid before adding it to the leaderboard. It checks if the record source is human [1] and if the record has valid initials and turns taken. If the record is valid it is added to the end of the leaderboard entries list so that same turn records are sorted by timestamp [2]. The function returns true if the record was added successfully or false if the record was not added.
+
+    def addResult(self, record):
         
         """Adds a new record to the end of the leaderboard list and returns true if the record was added successfully or false if the record was not added"""
         
-        if record.get("source") != "human": # Checks if the record source is not human (i.e. it's a bot)
-            return False # Do not let bot records be added to the leaderboard
+        # [1] Check if the record is valid before adding it to the leaderboard.
         
-        if not record.get("initials") or record.get("turns", 0) < 1: # Checks if the record has no initials or less than 1 turn
-            return False # Returns false to indicate that the record was not added due to invalid data
-        self.entries.append(record) # Adds the record to the end of the leaderboard entries list so that same turn records are sorted by timestamp
-        return True # Returns true to indicate that the record was added successfully
+        if record.get("source") != "human":
+            return False 
+        
+        # [2] Check if the record has valid initials and turns taken before adding it to the leaderboard. If record does have valid initials and turns taken it is added to the end of the leaderboard entries list so that same turn records are sorted by timestamp. 
+        
+        if not record.get("initials") or record.get("turns", 0) < 1:
+            return False
+        self.entries.append(record) 
+        return True
     
-    def getRanked(self): # A function to return a new list of records sorted by the number of turns taken, with the fewest turns first
+    # This function returns a new list of records sorted by the number of turns taken with the fewest turns first [1]. It uses the provided sorter function to sort the records based on the number of turns taken by each player.
+    
+    def getRanked(self):
         
         """Returns a new list with the fewest turns first"""
         
-        return self.sorter.orderItems(self.entries, getTurns) # Returns a new list of records sorted by the number of turns taken using the provided sorter function
+        # [1] Return a new list of records sorted by the number of turns taken using the provided sorter function.
+        
+        return self.sorter.orderItems(self.entries, getTurns)
     
-    def getTop(self, n): # Returns a new list with the top n records with the fewest turns first
+    # This function gets the ranked list of records and then it returns the top n records from that list [1]. It uses the getRanked function to retrieve the ranked list of records and then returns the top n records from that list.
+    
+    def getTop(self, n):
         
         """Returns a new list with the top n records with the fewest turns first"""
         
-        ranked = self.getRanked() # Gets the ranked list of records
-        return ranked[:n] # Returns the top n records from the ranked list
+        # [1] It uses the getRanked function to retrieve the ranked list of records and then returns the top n records from that list.
+        
+        ranked = self.getRanked()
+        return ranked[:n]
     
-    def loadEntries(self, saved): # Adds every saved record to the leaderboard list while addResult still checks for valid records
+    # This function adds every saved record to the leaderboard list while addResult still checks for valid records [1]. It iterates through each saved record and adds it to the leaderboard using addResult to ensure validity.
+    
+    def loadEntries(self, saved):
         
         """Adds every saved record to the leaderboard list while addResult still checks for valid records"""
         
-        for record in saved: # Iterates through each saved record
-            self.addResult(record) # Adds the record to the leaderboard using addResult to ensure validity
+        # [1] Iterates through each saved record and adds it to the leaderboard using addResult to ensure validity.
+        
+        for record in saved:
+            self.addResult(record)

@@ -2,6 +2,16 @@
 
 # This module script is responsible for validating user input in the guessing game. It ensures that the input is a whole number between 1 and 100 inclusive. The module defines a class to hold the result of the validation process, including whether the input is valid, the value of the input and any error message. It also provides a function to validate the user's guess input.
 
+# TODO: add Doxygen-style comments to this module "validator.py".
+# TODO: simplify the validation by combining the overlapping checks or using a single regular expression for a valid whole number.
+# TODO: pass the minimum and maximum values into validateGuess instead of using the globals so the range can be set from config.json or command-line arguments.
+# TODO: work out maxInputLength from the number of digits in maxValue instead of hard-coding it.
+# TODO: make the error messages friendlier and suggest valid input, for example saying whether an out of range number was too low or too high.
+# TODO: decide whether a leading plus sign such as "+5" should be accepted. It is currently refused as not a number.
+# TODO: rename validationResult to ValidationResult and turn it into a dataclass or NamedTuple.
+# TODO: move the initials check from askValidInitials in main.py into this module so all input checks are in one place and can be tested.
+# TODO: add support for other input formats such as spelled-out numbers ("fifty") or Roman numerals, with clear error messages for unsupported formats.
+
 # Global variables for validation parameters. minValue [1] and maxValue [2] define the valid range of whole numbers, while maxInputLength [3] defines the maximum length of the input string. These variables are used throughout the validation process to ensure that user input meets the specified criteria.
 
 minValue = 1 # [1]

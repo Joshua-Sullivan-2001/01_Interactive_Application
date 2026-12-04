@@ -1,3 +1,9 @@
+# TODO: keep the version below in sync with engine.__version__ and update it on every release.
+# TODO: add authors, readme and license fields to the [project] table.
+# TODO: move main.py into the engine package (for example engine/__main__.py) and add a [project.scripts] entry so the game can be started with one command after installing.
+# TODO: add a dev extra with pytest-cov, hypothesis, ruff and mypy, and configure ruff and mypy in this file.
+# TODO: test on every supported Python version (3.10 and newer) in continuous integration.
+
 [build-system]
 requires = ["setuptools>=68"] 
 build-backend = "setuptools.build_meta"

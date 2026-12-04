@@ -2,6 +2,22 @@
 
 # This module script defines the default configuration settings for the game and provides functions to load and validate these settings from a JSON configuration file. The defaults dictionary contains key-value pairs representing various configuration options such as whether to use the rich library for enhanced console output, whether the game is in bot mode or simulation mode, the sorting algorithm for the leaderboard, file paths for storing game history and logs and the maximum number of attempts allowed for a player. The hasRightType function checks if a given value is of the correct type for a specific setting, while the loadConfig function reads the configuration from a specified JSON file, validates the settings and returns the final configuration along with any problems encountered during loading.
 
+# TODO: add Doxygen-style comments to this module "config.py".
+# TODO: add more configuration options such as min_value, max_value, simulation_games, simulation_seed, bot_strategy and difficulty. Update the defaults dictionary and hasRightType to match.
+# TODO: replace the hard-coded name tuples in hasRightType with one schema dictionary that maps each setting to its type and allowed values so a new setting only needs adding in one place.
+# TODO: check leaderboard_sort against the allowed values ("insertion" and "merge") and report a problem for unknown values. getSorter currently falls back to insertion sort without telling anyone.
+# TODO: report unknown settings in config.json as a warning so typos such as "use_rcih" are noticed instead of being silently ignored.
+# TODO: store the settings in a dataclass instead of a plain dictionary so a mistyped setting name is caught straight away instead of raising a KeyError later.
+# TODO: add a saveConfig function that writes the current settings back to config.json if they are changed while the game is running.
+# TODO: give the user the ability to reset the configuration to the default values by overwriting config.json with the defaults dictionary.
+# TODO: add a config_version setting and migration functions so config files from older versions of the game still load correctly after the structure changes.
+# TODO: let terminal users override settings with command-line arguments (for example --rich, --attempt-limit 10) using argparse, checking each overridden value with hasRightType.
+# TODO: let environment variables override settings (for example GUESSING_ENGINE_USE_RICH=true) for packaged or automated runs.
+# TODO: resolve the history_storage and log_storage paths relative to the folder holding config.json instead of the current working directory.
+# TODO: document every option in the README with its purpose, type, default value and allowed values.
+# TODO: keep any sensitive values added in the future (such as an API key for an online leaderboard) out of config.json and load them from environment variables or a file listed in .gitignore.
+# TODO: add a settings screen in the menu (and later a GUI) for viewing and changing configuration options without editing the JSON file by hand.
+
 # Import the inbuilt json module to read and write JSON files and the Path class from the pathlib module to handle file paths.
 
 import json

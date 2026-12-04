@@ -1,4 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
+# TODO: add config.json to datas, or copy it next to the exe in a build script, so the packaged game ships with its settings instead of falling back to the defaults.
+# TODO: add an icon file and a Windows version info file to the EXE.
+# TODO: try a one-file build (onefile) so the game can be shared as a single exe.
+# TODO: add a build script or a GitHub Actions workflow that runs the tests and builds the exe for each release.
 
 
 a = Analysis(

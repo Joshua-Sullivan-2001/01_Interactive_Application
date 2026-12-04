@@ -2,6 +2,22 @@
 
 # This script serves as the main starting point for the guessing engine terminal application. It handles the starting of the game including loading configuration settings, creating display, storage objects and managing the main menu loop for user interaction. The script allows users to play a guessing game, view leaderboards, run simulations with bots and compare sorting algorithms for leaderboard management. It also includes logging functionality to track events and issues encountered during gameplay and configuration loading.
 
+# TODO: add Doxygen-style comments to this module "main.py".
+# TODO: stop the Exit Program option (choice 7) from showing the error "Please pick an option from the menu." when the player exits.
+# TODO: show an error for invalid menu choices (for example "9", "abc", or "4" when bot mode is off). These currently redraw the menu with no feedback.
+# TODO: map each menu choice to its handler with a dictionary so the numbers stay correct when options are added, removed or disabled.
+# TODO: catch a missing rich library at startup and fall back to the basic display instead of crashing (see the matching TODO in display.py).
+# TODO: show problems found while loading config.json and history.json to the player as well as logging them.
+# TODO: catch unexpected errors at the top level, log them with a traceback and show a friendly message instead of a crash.
+# TODO: add command-line arguments with argparse such as --config, --rich, --bot, --simulate, --games, --seed and --version.
+# TODO: move simulationGames and simulationSeed into config.json, and ask for confirmation before running the 1,000,000 game simulation because it takes a while.
+# TODO: show each guess the bot makes in "Watch a Bot Game" and apply the attempt_limit setting to bot games.
+# TODO: add menu options to clear the all-time leaderboard (Storage.clearLeaderboardData already exists) and to export it to a file.
+# TODO: remove the docstring inside the if __name__ == "__main__" block. It is not attached to anything, so a normal comment is enough.
+# TODO: break main.py into smaller modules, for example a menu module for the menu loop and a session module for the human and bot game flows.
+# TODO: add tests/test_main.py covering menuOptions, askValidInitials and the menu loop using the fake display from test_game.py.
+# TODO: add more detailed error handling and logging for easier debugging.
+
 # This section imports necessary inbuilt modules for date and time handling, file path management and system operations. The datetime [1] module is used to work with date and time objects, the pathlib [2] module provides an object-oriented interface for filesystem paths and the os [3] and sys [4] modules are used for interacting with the operating system and accessing system-specific parameters and functions.
 
 from datetime import datetime # [1]

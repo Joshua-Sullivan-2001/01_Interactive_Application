@@ -2,6 +2,21 @@
 
 # This module script is responsible for running multiple rounds of the guessing game simulation, managing the overall flow of the simulation and measuring the performance of different sorting algorithms on leaderboard data.
 
+# TODO: add Doxygen-style comments to this module "simulation.py".
+# TODO: use a random.Random(seed) instance passed to the Game and the bot instead of calling random.seed, which changes the global random state for the whole program.
+# TODO: count the games the bot failed to finish instead of silently dropping them, and show a success rate alongside the summary.
+# TODO: add the median, standard deviation and the full spread of guess counts to summarizeResults.
+# TODO: show a progress bar while the simulation runs (for example with rich.progress) and let the user cancel with Ctrl+C, because 1,000,000 games take a while.
+# TODO: speed up large simulations by spreading the games across CPU cores with multiprocessing.
+# TODO: compare every bot class automatically, including any new bots added to bot.py, and show the results side by side.
+# TODO: add a function to draw charts of the simulation and sorting results, for example a histogram of guesses for each bot and a line graph of sort time against size.
+# TODO: add functions to save the simulation and sorting results to a CSV or JSON file and load them again for later analysis.
+# TODO: make timeSort include every sorter from the sorting module automatically and time best case and worst case data (already sorted and reversed lists) as well as random data.
+# TODO: report the fastest run as well as the average in timeSort and do a warm-up run first, or use the timeit module, to reduce noise in the timings.
+# TODO: read sortSizes and repeats from config.json instead of hard-coding them.
+# TODO: add command-line arguments for the simulation settings, such as the number of games, the seed and which sorting algorithms to time.
+# TODO: add a GUI for setting the simulation parameters and viewing the results.
+
 # Import the random [1] and time [2] modules to assist with generating random numbers for the simulation and measuring how long the sorting algorithms take. The random module is used to generate random numbers for the guessing game while the time module is used to measure the time taken by different sorting algorithms to sort leaderboard data.
 
 import random # [1]

@@ -2,6 +2,20 @@
 
 # This module script is responsible for everything the player sees and types in the guessing game. It defines a Display base class that lists every method a display must have, a basicDisplay class that prints plain text to the console and reads the player's input and a richDisplay class that uses the rich library to add colour to errors, hints and win messages. It also provides a createDisplay function that builds the right display based on the settings in the config file.
 
+# TODO: add Doxygen-style comments to this module "display.py".
+# TODO: set up a way to add more display types without changing the game logic, for example a registry dictionary in createDisplay or a plugin system where new display classes register themselves.
+# TODO: add a menu command that switches between the basic and rich displays while the game is running by creating a new display object, without restarting the game.
+# TODO: make createDisplay fall back to basicDisplay and log a warning when "rich" is asked for but the rich library is not installed. At the moment main.py crashes with an ImportError if use_rich is true and rich is missing.
+# TODO: turn Display into an abstract base class using the abc module so a child class that forgets a method raises an error instead of silently doing nothing. Make sure fakeDisplay in test_game.py fills in every method first.
+# TODO: build guessPrompt from minValue and maxValue in validator.py and menuPrompt from the number of menu options instead of hard-coding "1 and 100" and "1 to 7".
+# TODO: move all text shown to the player into a separate messages file so it can be translated and changed without editing the code.
+# TODO: show the leaderboard with column headers and a date column, and make sure long initials cannot break the column layout.
+# TODO: use rich Table for the leaderboard, rich Panel for the menu and rich Prompt for input in richDisplay.
+# TODO: add an option to clear the screen between menus so the terminal does not fill up.
+# TODO: respect the NO_COLOR environment variable and add a high contrast or screen reader friendly mode for accessibility.
+# TODO: look into a more advanced input library that handles arrow keys, tab completion and input history.
+# TODO: add tests/test_display.py with tests for basicDisplay, richDisplay and createDisplay, for example using the pytest capsys and monkeypatch fixtures.
+
 # Global variables for the text shown to the player. guessPrompt [1] asks for a guess, menuPrompt [2] asks for a menu choice, initialsPrompt [3] asks for the player's initials, winMessage [4] is shown when the player guesses the number, thankYouMessage [5] is shown when the player leaves the game and emptyLeaderboardMessage [6] is shown when there are no scores on the leaderboard yet.
 
 guessPrompt = "Please enter your guess (a whole number between 1 and 100): " # [1]

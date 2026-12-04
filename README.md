@@ -3,6 +3,7 @@
 **Joshua Sullivan**  
 CLASS-1a: Introduction to Studying Computer Science & AI and Robotics  
 Design and Implement an Interactive Application
+All work done from this point (03/12/2026) onwards should be considered as working on this as a personal project and not as a uni project
 
 ## Project Overview
 
@@ -13,6 +14,18 @@ The project demonstrates input validation, control flow, classes, data structure
 ## Development Status
 
 The application is now complete and runnable. All seven modules in `engine/` and the `main.py` entry point are implemented and the test suite passes (68 tests).
+
+## Roadmap
+
+From 3 December 2026 this is a personal project. Planned work is tracked as `# TODO:` comments at the top of each file. The main themes are:
+
+- **Known issues:** choosing Exit shows an error message, invalid menu choices give no feedback, a broken `history.json` is overwritten on the next save and `use_rich: true` without Rich installed crashes at startup
+- **Code quality:** Doxygen comments, PEP 8 class names, a shared bot base class, an abstract display class and a single settings schema
+- **Configuration:** command-line arguments, a configurable secret range, difficulty presets and simulation settings in `config.json`
+- **Gameplay:** more hint styles, time limits, rounds, local multiplayer and a daily challenge
+- **Bots and experiments:** linear, hybrid and learning bots, charts, CSV export and more sorting algorithms
+- **Storage:** backups, log levels and rotation, file locking and database backends
+- **Platforms:** GUI, web and mobile versions and automated release builds
 
 ## Features
 

@@ -2,6 +2,13 @@
 
 # This test module is designed to test the insertionSorter and mergeSorter classes and the getSorter function from the sorting module. It checks that both sorting algorithms handle empty lists, single items, sorted lists, reversed lists and duplicates, that they do not change the original list, that they sort records by turns and keep ties in their original order and that they always give the same answer. It also checks that the base Sorter class cannot sort on its own.
 
+# TODO: add Doxygen-style comments to this module "test_sorting.py".
+# TODO: run every test against every sorter in the getSorter registry automatically, so new algorithms are tested without editing bothSorters.
+# TODO: add property-based tests with the hypothesis library that check random lists come out sorted, stable and the same length.
+# TODO: add tests for larger inputs and for lists where most of the items are tied.
+# TODO: add tests for the descending order option and custom key functions once they are added.
+# TODO: use pytest.raises in testBaseSorterCannotSort instead of the manual try and except.
+
 # Import the Sorter base class, the insertionSorter and mergeSorter classes and the getSorter function from the sorting module [1] and the getTurns function from the leaderboard module to be used as a key when sorting records [2].
 
 from engine.sorting import Sorter, insertionSorter, mergeSorter, getSorter # [1]

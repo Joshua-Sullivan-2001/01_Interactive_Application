@@ -2,6 +2,12 @@
 
 # This test module is designed to test the validateGuess function from the validator module. It checks that a valid guess is accepted and that each kind of bad input such as text that is not a string, an empty string, text that is too long, a negative number, a decimal number or a number out of range is rejected with the right error message.
 
+# TODO: add Doxygen-style comments to this module "test_validator.py".
+# TODO: split testValidateGuess into one test per case using pytest.mark.parametrize so one failing case does not hide the others.
+# TODO: add boundary tests for "1", "100" and "101", plus input exactly maxInputLength characters long.
+# TODO: add tests for surrounding whitespace ("  50  "), a leading plus sign ("+5"), words ("five"), symbols ("5!") and non-ASCII digits.
+# TODO: add tests for a custom range once validateGuess accepts minimum and maximum values.
+
 # Import the validateGuess function and the maxInputLength constant from the validator module [1].
 
 from engine.validator import validateGuess, maxInputLength # [1]

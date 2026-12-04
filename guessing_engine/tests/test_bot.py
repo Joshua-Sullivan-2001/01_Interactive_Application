@@ -2,6 +2,17 @@
 
 # This test module is designed to test the guessing logic and strategy of the binaryBot and randomBot classes as well as to compare their performance over many games. It includes tests for the pickGuess method, the play method and the summarizeResults function.
 
+# TODO: add Doxygen-style comments to this module "test_bot.py".
+# TODO: use pytest.mark.parametrize for the loops over secret numbers so each secret is reported as its own test when one fails.
+# TODO: mark the long simulation comparison test with a custom @pytest.mark.slow marker so quick test runs can skip it.
+# TODO: add tests for each new bot strategy (linear, hybrid, truly random and learning bots) once they are added to bot.py.
+# TODO: add a test that randomBot gives the same guesses when given the same seed once it accepts its own random.Random instance.
+# TODO: add a test that the bots use the range from the Game once the range is configurable.
+# TODO: add a terminal report of the bot test results, including the number of games, the average turns for each bot and the spread of turns for each bot.
+# TODO: add charts of the bot test results, such as bar charts comparing bots and histograms of turns taken.
+# TODO: let users choose the number of games, the range of secret numbers and the bots to test using pytest command-line options defined in conftest.py.
+# TODO: add a menu option or --test argument that runs the whole pytest suite from inside the game.
+
 # Import the necessary classes and functions from the engine module to test the bot's guessing logic and strategy. Import the binaryBot and randomBot classes and the loopStop constant [1], the Game class and the tooLow and tooHigh constants [2], the runSimulation and summarizeResults functions [3] and the minValue and maxValue constants [4].
 
 from engine.bot import binaryBot, randomBot, loopStop # [1]

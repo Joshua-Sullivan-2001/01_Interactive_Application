@@ -2,6 +2,21 @@
 
 # This module script provides a Storage class that handles reading from and writing to a JSON file for storing player data and leaderboard information. It includes methods for loading turns taken, saving turns taken and managing the leaderboard. The class also includes utility methods for clearing the leaderboard data, converting the leaderboard data to a raw text format and logging events with timestamps.
 
+# TODO: add Doxygen-style comments to this module "storage.py".
+# TODO: keep a backup of a broken history.json (for example rename it to history.json.broken) before the next save. At the moment a broken file loads as an empty list and the next save overwrites it so all old scores are lost.
+# TODO: report broken JSON with its own problem message. A JSON error currently ends up reported as "Data is not a list."
+# TODO: change the "History file not found" message in loadLeaderboardData, which is shown when the file exists but cannot be read, to something accurate such as "History file could not be read".
+# TODO: use OSError instead of os.error, which is an old alias for the same thing.
+# TODO: make isGoodEntry also check the source key and refuse booleans as turns, since Python treats True as the number 1.
+# TODO: move logging out of the Storage class into its own Logger class or use Python's logging module, because the same class currently handles both history and log files.
+# TODO: add log levels (INFO, WARNING, ERROR) and log rotation so game.log does not grow forever.
+# TODO: lock the history file while saving so two copies of the game running at once cannot overwrite each other's scores.
+# TODO: add a menu option that uses convertToRawText to export the leaderboard to a text or CSV file. The function exists but is not used yet.
+# TODO: use a more robust storage solution such as SQLite or cloud storage, with backups and recovery to prevent data loss.
+# TODO: let different storage backends (JSON, SQLite, cloud) be used interchangeably by creating an abstract base class with one subclass for each storage type.
+# TODO: store a version number with the saved data and add migration functions that convert old data formats to the new one when loading.
+# TODO: add a checksum or signature to history.json to detect hand-edited scores if the leaderboard is ever shared online.
+
 # Import modules for handling JSON data, interacting with the operating system and managing timestamps
 
 import json

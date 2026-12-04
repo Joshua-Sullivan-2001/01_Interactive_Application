@@ -2,6 +2,13 @@
 
 # This test module is designed to test the Leaderboard class and the makeRecord and getTurns functions from the leaderboard module. It checks that records are made correctly, that only good human results are added, that results are ranked with the fewest turns first using both sorting algorithms, that ties keep the earlier result first and that saved records are loaded safely.
 
+# TODO: add Doxygen-style comments to this module "test_leaderboard.py".
+# TODO: add a test that a record with turns written as text (such as "5") is refused cleanly instead of raising a TypeError once addResult checks the type.
+# TODO: add tests for getTop with 0 and with a negative number.
+# TODO: add a test that tied records loaded from storage are ranked by timestamp once the tie-break rule is made explicit.
+# TODO: share one parametrized fixture for both sorters with test_sorting.py instead of looping through them inside each test.
+# TODO: add tests for separate leaderboards for each difficulty and for the size cap on the all-time leaderboard once they are added.
+
 # Import the Leaderboard class and the makeRecord and getTurns functions from the leaderboard module [1] and the insertionSorter and mergeSorter classes from the sorting module [2].
 
 from engine.leaderboard import Leaderboard, makeRecord, getTurns # [1]

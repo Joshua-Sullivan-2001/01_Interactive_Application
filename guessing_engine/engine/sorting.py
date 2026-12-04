@@ -2,6 +2,18 @@
 
 # This module script provides a base class for sorting algorithms and two specific implementations: insertion sort and merge sort. It also includes a function to retrieve the appropriate sorter based on a given name.
 
+# TODO: add Doxygen-style comments to this module "sorting.py".
+# TODO: rename insertionSorter and mergeSorter to InsertionSorter and MergeSorter to follow the PEP 8 naming style for classes.
+# TODO: replace the if statement in getSorter with a dictionary of available sorters so new algorithms can be added in one place and listed for the user.
+# TODO: make getSorter report unknown names instead of silently returning insertion sort.
+# TODO: add a terminal option that lets the user choose a sorting algorithm from the list of available ones.
+# TODO: add more sorting algorithms such as quicksort, heapsort, selection sort and bubble sort.
+# TODO: add a counting sort, since turns are small whole numbers, which can sort the leaderboard in linear time.
+# TODO: add a bottom-up (non-recursive) merge sort that avoids making a new list slice at every level of recursion.
+# TODO: add a sorter that wraps Python's built-in sorted() to use as a baseline in the timing comparison. The no built-in sorting rule came from the uni brief and does not apply to the personal project.
+# TODO: let users choose the key function and the sort order (ascending or descending).
+# TODO: add a function that shows each step of a sort for teaching purposes.
+
 # The Sorter base class defines a method orderItems that must be implemented by subclasses.
 
 class Sorter:

@@ -1,4 +1,7 @@
 # .gitignore
+# TODO: decide whether to keep the packaged exe in git. guessing_engine/build/ and guessing_engine/dist/ are currently tracked. Consider publishing the exe as a GitHub Release asset and ignoring both folders instead.
+# TODO: ignore *.tmp files left by failed saves and tool caches such as .coverage, htmlcov/, .mypy_cache/ and .ruff_cache/ once those tools are added.
+# TODO: remove test_leaderboard.json from this list if no test writes it any more.
 
 .venv/
 __pycache__/

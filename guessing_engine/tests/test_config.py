@@ -2,6 +2,13 @@
 
 # This test module is designed to test the loadConfig and hasRightType functions from the config module. It checks that a missing, broken, empty or wrongly shaped config file falls back to the default settings and reports a problem. It also checks that good values override the defaults, that values with the wrong type keep their default, that unknown settings are ignored and that the real config.json file in the project is valid.
 
+# TODO: add Doxygen-style comments to this module "test_config.py".
+# TODO: reduce repeated code in the test cases by using pytest.mark.parametrize and fixtures, for example one parametrized test for every broken-file case.
+# TODO: add a test for a config file that exists but cannot be read, which covers the OSError path in loadConfig.
+# TODO: add tests for leaderboard_sort values that are not allowed and for warnings about unknown settings once those checks are added.
+# TODO: add tests for saveConfig, resetting to defaults, command-line overrides and config version migration once they are added.
+# TODO: test every setting in the defaults dictionary with both a good value and a bad value so new settings cannot be added without being covered.
+
 # Import the json module to turn Python dictionaries into JSON text [1], the Path class from the pathlib module to build file paths [2] and the loadConfig and hasRightType functions and the defaults dictionary from the config module [3].
 
 import json # [1]

@@ -2,6 +2,13 @@
 
 # This test module is designed to test the Storage class from the storage module. It checks that missing, empty and broken history files are handled safely, that bad entries are skipped and reported, that saving and loading work together and that saving overwrites old data, creates missing folders and fails safely. It also tests clearing the leaderboard, converting entries to raw text and writing timestamped lines to a log file.
 
+# TODO: add Doxygen-style comments to this module "test_storage.py".
+# TODO: add a test that logEvent fails safely and records a problem when the log path cannot be written.
+# TODO: add a test for a history file that exists but cannot be read, which covers the OSError path in loadLeaderboardData.
+# TODO: add a test that a broken history.json is backed up rather than overwritten once that fix is added.
+# TODO: add a test that initials using non-English letters survive a save and load round trip.
+# TODO: add tests for log levels, log rotation and file locking once they are added.
+
 # Import the os module to check if a file exists [1], the json module to turn Python data into JSON text [2] and the Storage class from the storage module [3].
 
 import os # [1]

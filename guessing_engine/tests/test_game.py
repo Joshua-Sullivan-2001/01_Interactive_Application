@@ -2,6 +2,13 @@
 
 # This test module is designed to test the Game class from the game module. It checks that guesses are judged as too low, too high or correct, that turns are counted, that the random secret number stays in range and that the attempt limit works. It also uses a fake display to play full rounds and check that bad input, hints, wins, quitting and running out of attempts are all handled correctly.
 
+# TODO: add Doxygen-style comments to this module "test_game.py".
+# TODO: move fakeDisplay into a tests/conftest.py fixture so other test modules, such as a future test_main.py, can use it.
+# TODO: add a test that a guess made after the game is finished is not counted once validateUserGuess guards against it.
+# TODO: add tests for repeated guesses, in-round commands such as "quit", time limits and the number of attempts left once those features are added.
+# TODO: add a seeded test checking that Game can pick both the lowest and the highest secret number, not only numbers inside the range.
+# TODO: add tests for a custom secret number range once Game accepts minimum and maximum values.
+
 # Import the Display base class that the fake display will build on [1] and the Game class and the hint message constants from the game module [2].
 
 from engine.display import Display # [1]
